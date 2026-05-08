@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart AI Resume Analyzer</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            font-family:Arial, sans-serif;
+            background:#F4F7FC;
+            color:#1E293B;
+        }
+
+        .hero{
+
+            background:linear-gradient(
+                135deg,
+                #2563EB,
+                #1E3A8A
+            );
+
+            color:white;
+
+            padding:80px 20px;
+
+            text-align:center;
+        }
+
+        .hero h1{
+            font-size:50px;
+            margin-bottom:20px;
+        }
+
+        .hero p{
+            font-size:20px;
+            opacity:0.9;
+        }
+
+        .container{
+            width:90%;
+            max-width:1100px;
+            margin:auto;
+            margin-top:-40px;
+        }
+
+        .upload-card{
+
+            background:white;
+
+            padding:40px;
+
+            border-radius:20px;
+
+            box-shadow:0px 5px 15px rgba(0,0,0,0.1);
+
+            text-align:center;
+        }
+
+        .upload-card h2{
+            margin-bottom:20px;
+        }
+
+        input[type="file"]{
+            margin:20px 0;
+        }
+
+        button{
+
+            background:#2563EB;
+
+            color:white;
+
+            border:none;
+
+            padding:14px 30px;
+
+            border-radius:10px;
+
+            cursor:pointer;
+
+            font-size:16px;
+
+            transition:0.3s;
+        }
+
+        button:hover{
+            background:#1D4ED8;
+        }
+
+        .dashboard{
+
+            margin-top:40px;
+
+            display:grid;
+
+            grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+
+            gap:20px;
+        }
+
+        .card{
+
+            background:white;
+
+            padding:25px;
+
+            border-radius:20px;
+
+            box-shadow:0px 4px 10px rgba(0,0,0,0.08);
+        }
+
+        .score{
+
+            text-align:center;
+        }
+
+        .score h2{
+            margin-bottom:20px;
+        }
+
+        .big-score{
+
+            font-size:60px;
+
+            font-weight:bold;
+
+            color:#2563EB;
+        }
+
+        .skills{
+
+            display:flex;
+
+            flex-wrap:wrap;
+
+            gap:10px;
+
+            margin-top:15px;
+        }
+
+        .skill{
+
+            background:#DBEAFE;
+
+            color:#1D4ED8;
+
+            padding:8px 14px;
+
+            border-radius:20px;
+
+            font-size:14px;
+        }
+
+        .suggestions ul{
+            margin-top:15px;
+            padding-left:20px;
+        }
+
+        .features{
+
+            margin-top:60px;
+
+            display:grid;
+
+            grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+
+            gap:20px;
+        }
+
+        .feature-card{
+
+            background:white;
+
+            padding:25px;
+
+            border-radius:20px;
+
+            text-align:center;
+
+            box-shadow:0px 4px 10px rgba(0,0,0,0.08);
+        }
+
+        .feature-card h3{
+            margin-bottom:10px;
+            color:#2563EB;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- HERO SECTION -->
+
+    <section class="hero">
+
+        <h1>Smart AI Resume Analyzer</h1>
+
+        <p>
+            Analyze ATS readiness, detect skills,
+            predict domains and improve your resume
+            using AI-powered insights.
+        </p>
+
+    </section>
+
+    <div class="container">
+
+        <!-- UPLOAD CARD -->
+
+        <div class="upload-card">
+
+            <h2>Upload Your Resume</h2>
+
+            <form method="POST" enctype="multipart/form-data">
+
+                <input type="file" name="resume" required>
+
+                <br>
+
+                <button type="submit">
+                    Analyze Resume
+                </button>
+
+            </form>
+
+        </div>
+
+        <!-- RESULTS -->
+
+        {% if score is not none %}
+
+        <div class="dashboard">
+
+            <!-- SCORE CARD -->
+
+            <div class="card score">
+
+                <h2>ATS Score</h2>
+
+                <div class="big-score">
+                    {{score}}%
+                </div>
+
+                <canvas id="scoreChart"></canvas>
+
+            </div>
+
+            <!-- SKILLS -->
+
+            <div class="card">
+
+                <h2>Detected Skills</h2>
+
+                <div class="skills">
+
+                    {% for skill in skills %}
+
+                        <div class="skill">
+                            {{skill}}
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+            <!-- DOMAIN -->
+
+            <div class="card">
+
+                <h2>Predicted Domain</h2>
+
+                <br>
+
+                <h1 style="color:#2563EB;">
+                    {{domain}}
+                </h1>
+
+                <br>
+
+                <canvas id="domainChart"></canvas>
+
+            </div>
+
+            <!-- SUGGESTIONS -->
+
+            <div class="card suggestions">
+
+                <h2>Improvement Suggestions</h2>
+
+                <ul>
+
+                    {% for suggestion in suggestions %}
+
+                        <li>{{suggestion}}</li>
+
+                    {% endfor %}
+
+                </ul>
+
+            </div>
+
+        </div>
+
+        {% endif %}
+
+        <!-- FEATURES -->
+
+        <div class="features">
+
+            <div class="feature-card">
+
+                <h3>ATS Scoring</h3>
+
+                <p>
+                    Evaluate resume quality using
+                    intelligent scoring algorithms.
+                </p>
+
+            </div>
+
+            <div class="feature-card">
+
+                <h3>Skill Detection</h3>
+
+                <p>
+                    Automatically extract technical
+                    skills and technologies.
+                </p>
+
+            </div>
+
+            <div class="feature-card">
+
+                <h3>Domain Prediction</h3>
+
+                <p>
+                    Predict career domain based on
+                    resume content and skills.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    {% if score is not none %}
+
+    <script>
+
+        // SCORE CHART
+
+        const scoreCtx =
+            document.getElementById('scoreChart');
+
+        new Chart(scoreCtx, {
+
+            type:'doughnut',
+
+            data:{
+                labels:['Score','Remaining'],
+
+                datasets:[{
+
+                    data:[{{score}}, 100 - {{score}}],
+
+                    backgroundColor:[
+                        '#2563EB',
+                        '#E5E7EB'
+                    ],
+
+                    borderWidth:0
+                }]
+            },
+
+            options:{
+                cutout:'75%'
+            }
+        });
+
+        // DOMAIN CHART
+
+        const domainCtx =
+            document.getElementById('domainChart');
+
+        new Chart(domainCtx, {
+
+            type:'bar',
+
+            data:{
+                labels:['AI/ML','Web','Data','Cloud'],
+
+                datasets:[{
+
+                    label:'Domain Match',
+
+                    data:[70,50,40,30],
+
+                    backgroundColor:[
+                        '#2563EB',
+                        '#60A5FA',
+                        '#93C5FD',
+                        '#BFDBFE'
+                    ]
+                }]
+            },
+
+            options:{
+                responsive:true
+            }
+        });
+
+    </script>
+
+    {% endif %}
+
+</body>
+
+</html>
